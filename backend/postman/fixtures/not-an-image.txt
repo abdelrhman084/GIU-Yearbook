@@ -1,0 +1,1 @@
+This file is not an image. Request 17 must reject it with 422.
