@@ -57,13 +57,12 @@ export class ProfilePage implements OnInit {
   ngOnInit(): void {
     // The guard guarantees currentUser() is not null here.
     const studentId = this.auth.currentUser()!.studentId;
-    this.students.getStudents().subscribe((list) => {
-      const student = list.find((s) => s.id === studentId) ?? null;
+
+    // LAB 9: The list is paginated now, so the signed-in student might not be
+    // on page 1. We ask Laravel for exactly ONE student: GET /api/students/{id}.
+    this.students.getStudent(studentId).subscribe((student) => {
       this.student.set(student);
-      if (!student) {
-        return;
-      }
-           const draft = this.drafts.load(student.id);
+      const draft = this.drafts.load(student.id);
       if (draft) {
         this.form.patchValue(draft.values);
         this.savedAt.set(draft.savedAt);

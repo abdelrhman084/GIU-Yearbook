@@ -18,7 +18,7 @@ describe('ProfilePage (unit)', () => {
   };
 
   const auth = { currentUser: signal<User | null>({ studentId: 1, name: 'Maya Hassan' }), logout: vi.fn() };
-  const students = { getStudents: vi.fn() };
+  const students = { getStudent: vi.fn() };
   const drafts = { load: vi.fn(), save: vi.fn(), clear: vi.fn() };
 
   function type(selector: string, text: string): void {
@@ -28,8 +28,8 @@ describe('ProfilePage (unit)', () => {
   }
 
   beforeEach(() => {
-    students.getStudents.mockReset();
-    students.getStudents.mockReturnValue(of([maya]));
+    students.getStudent.mockReset();
+    students.getStudent.mockReturnValue(of(maya));
     drafts.load.mockReset();
     drafts.load.mockReturnValue(null);
     drafts.save.mockReset();
