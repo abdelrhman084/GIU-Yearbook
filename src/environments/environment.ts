@@ -3,15 +3,18 @@
    WHY:  One place for settings that change between "now" (fake data)
          and "later" (the Laravel backend).
 
-   HOW THE SWITCH WORKS
-   - useMockApi: true  -> services read JSON files from /public/mock-api
-   - useMockApi: false -> services call the real Laravel API at apiUrl
+   LAB 9B: The students page now uses the Laravel API.
+   LAB 9C: The login uses Laravel too, so the two switches are separate:
+           staff (and later the gallery) still read JSON files.
 
-   STEP 1: Keep useMockApi = true during the frontend phase.
-   STEP 2 (later, backend phase): start Laravel with `php artisan serve`,
-           set useMockApi to false and check that apiUrl matches.
+   HOW THE SWITCHES WORK
+   - useMockApi:  true  -> staff reads JSON files from /public/mock-api
+                  false -> services call the real Laravel API at apiUrl
+   - useMockAuth: true  -> login, /me and logout use the Express mock
+                  false -> they use Laravel Sanctum (cookies + CSRF)
    ===================================================================== */
 export const environment = {
-  useMockApi: true,
-  apiUrl: 'http://localhost:8000/api',
+  useMockApi: true, // staff (and later the gallery) still read JSON files
+  useMockAuth: false, // LAB 9C: login, /me and logout go to Laravel
+  apiUrl: '/api', // relative: the dev server proxy forwards /api to Laravel
 };
